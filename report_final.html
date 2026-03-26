@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数智化协同及AI应用考评分析报告 · 总部 1月</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+  :root {
+    --blue-light: #e8f4fd;
+    --blue-mid: #4fc3f7;
+    --blue-primary: #0288d1;
+    --blue-dark: #01579b;
+    --blue-deep: #003f6c;
+    --blue-glow: rgba(2,136,209,0.15);
+    --pixel-border: #0288d1;
+    --pixel-shadow: rgba(0,100,180,0.3);
+    --gold: #ffd700;
+    --gold-dark: #c9a600;
+    --red: #ef5350;
+    --green: #66bb6a;
+    --orange: #ffa726;
+    --purple: #ab47bc;
+    --bg: #f0f8ff;
+    --card-bg: #ffffff;
+    --text: #1a3a5c;
+    --text-light: #5a7a9a;
+    --border: #b3d9f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(79,195,247,0.07) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(2,136,209,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(79,195,247,0.05) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  /* Pixel decorations */
+  .pixel-dots {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .pixel-dot {
+    position: absolute; width: 6px; height: 6px;
+    background: var(--blue-mid); opacity: 0.15;
+  }
+
+  /* Header */
+  .report-header {
+    position: relative; z-index: 10;
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 50%, var(--blue-mid) 100%);
+    color: white; padding: 48px 20px 40px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(2,136,209,0.4);
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(4px);
+  }
+  .report-header h1 {
+    font-size: 2.4em; font-weight: 900; letter-spacing: 3px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+    margin-bottom: 8px;
+  }
+  .report-header .subtitle {
+    font-size: 1.1em; opacity: 0.9; letter-spacing: 1px;
+    font-weight: 300;
+  }
+  .report-header .meta {
+    margin-top: 16px;
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.9em; opacity: 0.85;
+  }
+
+  /* Nav pills */
+  .nav-container {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--blue-mid);
+    padding: 0 20px;
+    box-shadow: 0 4px 20px rgba(2,136,209,0.1);
+  }
+  .nav-pills {
+    display: flex; gap: 4px; max-width: 1200px; margin: 0 auto;
+    overflow-x: auto; scrollbar-width: none; padding: 12px 0;
+  }
+  .nav-pills::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex-shrink: 0;
+    padding: 8px 20px; border-radius: 24px;
+    border: 2px solid var(--border);
+    background: white; color: var(--text);
+    font-size: 0.9em; font-weight: 500; cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none; white-space: nowrap;
+  }
+  .nav-pill:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+  .nav-pill.active {
+    background: var(--blue-primary); color: white;
+    border-color: var(--blue-primary);
+    box-shadow: 0 4px 12px rgba(2,136,209,0.3);
+  }
+
+  /* Main container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; position: relative; z-index: 10; }
+
+  /* Section styling */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 24px rgba(2,136,209,0.08);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+  .card:hover { box-shadow: 0 8px 40px rgba(2,136,209,0.15); }
+  .card-header {
+    padding: 20px 28px;
+    background: linear-gradient(90deg, var(--blue-light), rgba(255,255,255,0.5));
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .card-header .icon { font-size: 1.5em; }
+  .card-header h2 { font-size: 1.15em; font-weight: 700; color: var(--blue-dark); flex: 1; }
+  .card-header .tag {
+    padding: 3px 12px; border-radius: 12px; font-size: 0.8em; font-weight: 600;
+  }
+  .tag-blue { background: var(--blue-light); color: var(--blue-primary); }
+  .tag-gold { background: #fff8e1; color: #c9a600; }
+  .tag-green { background: #e8f5e9; color: #388e3c; }
+  .tag-red { background: #ffebee; color: #c62828; }
+  .card-body { padding: 24px 28px; }
+
+  /* KPI Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-primary));
+  }
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(2,136,209,0.15);
+    border-color: var(--blue-mid);
+  }
+  .stat-card .stat-value {
+    font-size: 2.4em; font-weight: 900;
+    color: var(--blue-primary); line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-card .stat-label {
+    font-size: 0.85em; color: var(--text-light); margin-top: 6px;
+    font-weight: 500;
+  }
+  .stat-card .stat-sub {
+    font-size: 0.78em; color: var(--text-light); margin-top: 2px;
+    opacity: 0.8;
+  }
+  .stat-card.gold .stat-value { color: var(--gold-dark); }
+  .stat-card.gold::before { background: linear-gradient(90deg, var(--gold), var(--gold-dark)); }
+  .stat-card.green .stat-value { color: var(--green); }
+  .stat-card.green::before { background: linear-gradient(90deg, #81c784, var(--green)); }
+
+  /* Dept accordion */
+  .dept-group { margin-bottom: 16px; }
+  .dept-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .dept-header:hover {
+    border-color: var(--blue-mid);
+    background: var(--blue-light);
+  }
+  .dept-header.open {
+    border-color: var(--blue-primary);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: var(--blue-light);
+  }
+  .dept-toggle {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    background: var(--blue-primary);
+    color: white; font-size: 0.8em; font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .dept-header.open .dept-toggle { transform: rotate(90deg); }
+  .dept-title { flex: 1; font-weight: 600; font-size: 0.95em; }
+  .dept-meta { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+  .dept-count {
+    background: var(--blue-light); color: var(--blue-primary);
+    padding: 2px 10px; border-radius: 10px; font-size: 0.8em; font-weight: 600;
+  }
+  .dept-avg {
+    font-weight: 700; font-size: 1em;
+    padding: 2px 10px; border-radius: 10px;
+  }
+  .avg-high { background: #e8f5e9; color: #2e7d32; }
+  .avg-mid { background: #fff8e1; color: #f57f17; }
+  .avg-low { background: #ffebee; color: #c62828; }
+  .dept-body {
+    border: 2px solid var(--blue-primary);
+    border-top: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    background: white;
+    display: none;
+    overflow: hidden;
+  }
+  .dept-body.open { display: block; }
+
+  /* Level 6 sub groups */
+  .sub-group { border-bottom: 1px solid var(--border); }
+  .sub-group:last-child { border-bottom: none; }
+  .sub-header {
+    padding: 10px 20px;
+    background: linear-gradient(90deg, rgba(79,195,247,0.1), transparent);
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer;
+    font-size: 0.88em; font-weight: 600; color: var(--blue-dark);
+  }
+  .sub-header:hover { background: rgba(79,195,247,0.15); }
+  .sub-toggle {
+    width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+    background: var(--blue-mid); color: white; border-radius: 4px;
+    font-size: 0.7em; flex-shrink: 0; transition: transform 0.2s;
+  }
+  .sub-header.open .sub-toggle { transform: rotate(90deg); }
+  .sub-body { display: none; }
+  .sub-body.open { display: block; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.88em;
+  }
+  thead th {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-primary));
+    color: white; padding: 10px 14px;
+    text-align: center; font-weight: 600; white-space: nowrap;
+    position: sticky; top: 0;
+  }
+  thead th:first-child { border-radius: 8px 0 0 0; text-align: left; }
+  thead th:last-child { border-radius: 0 8px 0 0; }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(79,195,247,0.07); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td {
+    padding: 9px 14px; text-align: center;
+  }
+  tbody td:first-child { text-align: left; font-weight: 500; }
+  .rank-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 6px;
+    font-size: 0.78em; font-weight: 700;
+  }
+  .rank-1 { background: linear-gradient(135deg, #ffd700, #ff8f00); color: white; }
+  .rank-2 { background: linear-gradient(135deg, #c0c0c0, #757575); color: white; }
+  .rank-3 { background: linear-gradient(135deg, #cd7f32, #8b4513); color: white; }
+  .rank-default { background: var(--blue-light); color: var(--blue-dark); }
+  .score-cell {
+    font-weight: 700; font-variant-numeric: tabular-nums;
+    padding: 4px 10px !important; border-radius: 8px;
+  }
+  .score-high { background: #e8f5e9; color: #1b5e20; }
+  .score-mid { background: #fff8e1; color: #e65100; }
+  .score-low { background: #ffebee; color: #b71c1c; }
+  .flag {
+    display: inline-block; padding: 1px 6px; border-radius: 4px;
+    font-size: 0.75em; font-weight: 600; margin-left: 4px;
+  }
+  .flag-fail { background: #ffebee; color: #c62828; }
+  .flag-pass { background: #e8f5e9; color: #2e7d32; }
+
+  /* Charts */
+  .chart-section { margin-top: 24px; }
+  .chart-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  @media(max-width: 768px) { .chart-row { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: white;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    padding: 20px;
+  }
+  .chart-title {
+    font-size: 0.9em; font-weight: 700; color: var(--blue-dark);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 6px;
+  }
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .bar-item { display: flex; align-items: center; gap: 10px; }
+  .bar-label {
+    width: 120px; font-size: 0.8em; color: var(--text);
+    text-align: right; flex-shrink: 0; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+  .bar-track {
+    flex: 1; height: 22px; background: var(--blue-light);
+    border-radius: 11px; overflow: hidden; position: relative;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 11px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-primary));
+    display: flex; align-items: center; padding-left: 8px;
+    transition: width 1s ease;
+    min-width: 0;
+  }
+  .bar-fill.gold { background: linear-gradient(90deg, #ffe082, var(--gold)); }
+  .bar-text { font-size: 0.75em; font-weight: 700; color: white; white-space: nowrap; }
+  .bar-value {
+    width: 40px; text-align: right; font-size: 0.8em;
+    font-weight: 700; color: var(--text); flex-shrink: 0;
+  }
+
+  /* Ranking */
+  .rank-table .rank-cell {
+    display: flex; align-items: center; gap: 4px;
+    justify-content: center;
+  }
+
+  /* Insights */
+  .insight-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+  }
+  .insight-item {
+    padding: 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: white;
+    transition: all 0.3s;
+  }
+  .insight-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(2,136,209,0.12);
+    border-color: var(--blue-mid);
+  }
+  .insight-icon { font-size: 1.4em; margin-bottom: 8px; }
+  .insight-title { font-weight: 700; font-size: 0.9em; margin-bottom: 6px; color: var(--blue-dark); }
+  .insight-text { font-size: 0.85em; color: var(--text-light); line-height: 1.7; }
+  .insight-item.success { border-color: #a5d6a7; background: #f1f8e9; }
+  .insight-item.warning { border-color: #ffcc80; background: #fff8e1; }
+  .insight-item.danger { border-color: #ef9a9a; background: #ffebee; }
+  .insight-item.info { border-color: #90caf9; background: #e3f2fd; }
+
+  /* Summary table */
+  .summary-table { width: 100%; }
+  .summary-table th {
+    background: var(--blue-primary); color: white;
+    padding: 10px 16px; text-align: center; font-weight: 600;
+  }
+  .summary-table td {
+    padding: 10px 16px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .summary-table tr:hover td { background: rgba(79,195,247,0.05); }
+  .summary-table .dept-name { text-align: left; font-weight: 500; }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 44px; height: 44px;
+    background: var(--blue-primary); color: white;
+    border-radius: 12px; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.2em;
+    box-shadow: 0 4px 16px rgba(2,136,209,0.4);
+    transition: all 0.2s; opacity: 0; pointer-events: none;
+    z-index: 200;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { transform: translateY(-2px); background: var(--blue-dark); }
+
+  /* Footer */
+  .report-footer {
+    text-align: center; padding: 24px;
+    color: var(--text-light); font-size: 0.82em;
+    border-top: 2px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* Pixel accent blocks */
+  .pixel-accent {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--blue-mid);
+    margin-right: 4px;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--blue-dark); color: white;
+    padding: 12px 24px; border-radius: 12px;
+    font-size: 0.9em; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease; z-index: 300;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Tab bar for sub-sections */
+  .tab-bar {
+    display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 6px 16px; border-radius: 8px;
+    border: 2px solid var(--border); background: white;
+    color: var(--text); font-size: 0.85em; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--blue-mid); color: var(--blue-primary); }
+  .tab-btn.active { background: var(--blue-primary); color: white; border-color: var(--blue-primary); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Sparkline indicator */
+  .spark-mini {
+    display: inline-flex; gap: 2px; align-items: flex-end; height: 16px;
+  }
+  .spark-bar {
+    width: 4px; border-radius: 2px;
+    background: var(--blue-mid);
+  }
+
+  @media print {
+    .nav-container, .scroll-top, .dept-toggle, .sub-toggle { display: none !important; }
+    .dept-body { display: block !important; }
+    .sub-body { display: block !important; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating pixel dots -->
+<div class="pixel-dots" id="pixelDots"></div>
+
+<!-- Header -->
+<div class="report-header">
+  <div class="header-badge">📊 绩效考核 · 正式报告</div>
+  <h1>数智化协同及AI应用考评分析报告</h1>
+  <div class="subtitle">大TQ总部 &amp; 餐饮群总部 · 2026年1月</div>
+  <div class="meta">
+    <span class="meta-item">📅 考核周期：2026年1月</span>
+    <span class="meta-item">🏢 覆盖范围：12个五级部门</span>
+    <span class="meta-item">👥 考核人数：AI工具 184人 · 协同工具 186人</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-container">
+  <div class="nav-pills">
+    <a class="nav-pill active" onclick="switchSection('overview')" data-section="overview">📋 总览</a>
+    <a class="nav-pill" onclick="switchSection('ai')" data-section="ai">🤖 AI工具使用考核</a>
+    <a class="nav-pill" onclick="switchSection('doc')" data-section="doc">📄 协同工具使用考核</a>
+    <a class="nav-pill" onclick="switchSection('ranking')" data-section="ranking">🏆 部门排名</a>
+    <a class="nav-pill" onclick="switchSection('insights')" data-section="insights">💡 核心洞察</a>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+  <!-- ========== 总览 ========== -->
+  <div class="section active" id="section-overview">
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📊</span>
+        <h2>考核总览</h2>
+        <span class="tag tag-blue">全员覆盖</span>
+      </div>
+      <div class="card-body">
+        <div class="stats-grid" id="overview-stats"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🎯</span>
+        <h2>评分标准说明</h2>
+      </div>
+      <div class="card-body">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab(this, 'tab-rules-ai')">🤖 AI工具评分规则</button>
+          <button class="tab-btn" onclick="switchTab(this, 'tab-rules-doc')">📄 协同工具评分规则</button>
+        </div>
+        <div class="tab-panel active" id="tab-rules-ai">
+          <table class="summary-table">
+            <thead><tr><th>考核维度</th><th>满分</th><th>达标条件</th><th>评分规则</th></tr></thead>
+            <tbody>
+              <tr><td>AI对话数量</td><td>3分</td><td>月度对话 ≥ 6条</td><td>达标 → 3分 &nbsp;|&nbsp; 不达标 → 0分</td></tr>
+              <tr><td>工具使用与岗位匹配性</td><td>4分</td><td>智能体评分 ≥ 3.2分</td><td>≥ 3.2 → 4分 &nbsp;|&nbsp; 3.0~3.2 → (得分/3.2)×4 &nbsp;|&nbsp; ≤ 3.0 → 0分</td></tr>
+              <tr><td><strong>AI-月度绩效考核评分</strong></td><td><strong>7分</strong></td><td colspan="2"><strong>综合两项得分，满分7分</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tab-panel" id="tab-rules-doc">
+          <table class="summary-table">
+            <thead><tr><th>考核维度</th><th>满分</th><th>达标条件</th><th>评分规则</th></tr></thead>
+            <tbody>
+              <tr><td>在线协同文档创建数量</td><td>3分</td><td>月度创建 ≥ 3个</td><td>达标 → 3分 &nbsp;|&nbsp; 不达标 → 0分</td></tr>
+              <tr><td>与我相关-文档数量</td><td>5分</td><td>月度参与 ≥ 5个</td><td>达标 → 5分 &nbsp;|&nbsp; 不达标 → 0分</td></tr>
+              <tr><td>文档使用与岗位匹配性</td><td>5分</td><td>智能体1-5分实际得分</td><td>按智能体评分直接计算（满分5分）</td></tr>
+              <tr><td><strong>月度绩效考核评分</strong></td><td><strong>13分</strong></td><td colspan="2"><strong>综合三项得分，满分13分</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📈</span>
+        <h2>全员分数分布</h2>
+      </div>
+      <div class="card-body">
+        <div class="chart-row">
+          <div class="chart-card">
+            <div class="chart-title">🤖 AI工具 · 全员得分分布</div>
+            <div class="bar-chart" id="ai-distribution"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">📄 协同工具 · 全员得分分布</div>
+            <div class="bar-chart" id="doc-distribution"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== AI工具 ========== -->
+  <div class="section" id="section-ai">
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🤖</span>
+        <h2>AI工具使用考核分析</h2>
+        <span class="tag tag-blue">满分 7 分</span>
+      </div>
+      <div class="card-body">
+        <div class="stats-grid" id="ai-stats"></div>
+        <div id="ai-depts"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 协同工具 ========== -->
+  <div class="section" id="section-doc">
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📄</span>
+        <h2>协同工具使用考核分析</h2>
+        <span class="tag tag-blue">满分 13 分</span>
+      </div>
+      <div class="card-body">
+        <div class="stats-grid" id="doc-stats"></div>
+        <div id="doc-depts"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 部门排名 ========== -->
+  <div class="section" id="section-ranking">
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🏆</span>
+        <h2>部门综合排名</h2>
+      </div>
+      <div class="card-body">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab(this, 'tab-rank-ai')">🤖 AI工具部门排名</button>
+          <button class="tab-btn" onclick="switchTab(this, 'tab-rank-doc')">📄 协同工具部门排名</button>
+        </div>
+        <div class="tab-panel active" id="tab-rank-ai">
+          <div class="chart-card" style="margin-bottom:20px;">
+            <div class="chart-title">🏆 AI工具 · 部门平均分排名</div>
+            <div class="bar-chart" id="ai-rank-chart"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="summary-table" id="ai-rank-table"></table>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-rank-doc">
+          <div class="chart-card" style="margin-bottom:20px;">
+            <div class="chart-title">🏆 协同工具 · 部门平均分排名</div>
+            <div class="bar-chart" id="doc-rank-chart"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="summary-table" id="doc-rank-table"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 核心洞察 ========== -->
+  <div class="section" id="section-insights">
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">💡</span>
+        <h2>核心洞察与改善建议</h2>
+      </div>
+      <div class="card-body">
+        <div class="insight-grid" id="insights-grid"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="report-footer">
+  <p>数智化协同及AI应用考评分析报告 · 大TQ总部 &amp; 餐饮群总部 · 2026年1月</p>
+  <p style="margin-top:4px;opacity:0.6;">Generated by WorkBuddy · AI Report Engine</p>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA ====================
+const RAW = {"ai": {"depts": {"餐饮群总部|数智科技中心": {"avg": 6.76, "rows": [{"name": "吴丹", "ai_dialogs": 20, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}, {"name": "丁昊", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "云与系统运维小组"}, {"name": "王悦", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "消费者与数智营销小组"}, {"name": "杨光", "ai_dialogs": 11, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "技术架构小组"}, {"name": "姚智捷", "ai_dialogs": 27, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "数智运营小组"}, {"name": "王韦", "ai_dialogs": 19, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "数据中台小组"}, {"name": "吴斌", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "云与系统运维小组"}, {"name": "唐麒俊", "ai_dialogs": 8, "ai_match_score": 4.9, "ai_total": 7.0, "l6": "云与系统运维小组"}, {"name": "袁吉祥", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "数智门店小组"}, {"name": "徐杨祯", "ai_dialogs": 8, "ai_match_score": 4.9, "ai_total": 7.0, "l6": "云与系统运维小组"}, {"name": "张晓丹", "ai_dialogs": 16, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "消费者与数智营销小组"}, {"name": "杨浩", "ai_dialogs": 10, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "技术架构小组"}, {"name": "张凯芸", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "消费者与数智营销小组"}, {"name": "顾天宇", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "技术架构小组"}, {"name": "厉诚才", "ai_dialogs": 23, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "数智后勤小组"}, {"name": "孙剑", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "数智后勤小组"}, {"name": "郑木旺", "ai_dialogs": 19, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "技术架构小组"}, {"name": "曾悦平", "ai_dialogs": 10, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "业务中台小组"}, {"name": "刘逸之", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "数智运营小组"}, {"name": "李晨浩", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "消费者与数智营销小组"}, {"name": "罗智隆", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "数智门店小组"}, {"name": "于俊", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "数智运营小组"}, {"name": "张梅", "ai_dialogs": 22, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "数智门店小组"}, {"name": "张雪冬", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "数据中台小组"}, {"name": "刘云霞", "ai_dialogs": 14, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "数据中台小组"}, {"name": "赵园园", "ai_dialogs": 23, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "数智运营小组"}, {"name": "邱集锐", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "数智门店小组"}, {"name": "沈学", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "业务中台小组"}, {"name": "王艳辉", "ai_dialogs": 18, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "数智后勤小组"}]}, "餐饮群总部|西式快餐事业本部": {"avg": 6.61, "rows": [{"name": "苏慧", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "胡镇", "ai_dialogs": 7, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "王寅", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "候小云", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "蒋冰倩", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "郭晓菁", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "李晓波", "ai_dialogs": 25, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "屠璐丹", "ai_dialogs": 15, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "李沫", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "潘明玥", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "郑建鑫", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐本地生活运营部"}, {"name": "李德伟", "ai_dialogs": 25, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}, {"name": "叶欣", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "范伟", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "刘博宇", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "李江", "ai_dialogs": 11, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "王煜云", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "孙欢", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐本地生活运营部"}, {"name": "马颖涯", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐本地生活运营部"}, {"name": "李楠", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "徐心怡", "ai_dialogs": 5, "ai_match_score": 4.7, "ai_total": 4.0, "l6": "西式快餐品牌行销部"}, {"name": "文宜南", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "王轶婷", "ai_dialogs": 14, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "谢春雷", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "俞敏毓", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "杨建涛", "ai_dialogs": 20, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "张艳莉", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐本地生活运营部"}, {"name": "雷婷", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐本地生活运营部"}, {"name": "庞科", "ai_dialogs": 22, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐营运及训练部"}, {"name": "赵宏鑫", "ai_dialogs": 58, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "施晨怡", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "邰浩宇", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "陈靖贻", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "黄梦婷", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "柳俊秀", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "和芳瑜", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "郭振男", "ai_dialogs": 23, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "姜星辰", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "贾夕尧", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐用户运营部"}, {"name": "钟鹤翎", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "西式快餐品牌行销部"}, {"name": "方园", "ai_dialogs": 26, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "张思敏", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "王婷", "ai_dialogs": 26, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "王丽婷", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "亚尔", "ai_dialogs": 5, "ai_match_score": 4.8, "ai_total": 4.0, "l6": "西式快餐品牌行销部"}, {"name": "杨杏平", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "方丽堃", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "西式快餐品牌行销部"}, {"name": "刘扬", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐品牌行销部"}, {"name": "姬文林", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "张伟", "ai_dialogs": 19, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "李纯冬", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "西式快餐开发加盟拓展部"}]}, "餐饮群总部|研发中心": {"avg": 6.53, "rows": [{"name": "刘红莉", "ai_dialogs": 14, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "贝瑞研发组"}, {"name": "吴秋萍", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "研发一组"}, {"name": "陈文", "ai_dialogs": 1, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "甜品饮料烘焙组"}, {"name": "田正良", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "研发二组"}, {"name": "汪诗新", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "研发一组"}, {"name": "陈己秀", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "研发一组"}, {"name": "戚晓峰", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "研发二组"}, {"name": "刘陈", "ai_dialogs": 11, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "甜品饮料烘焙组"}, {"name": "韩治刚", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "精料组"}, {"name": "陈丽", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}, {"name": "吕韦辰", "ai_dialogs": 18, "ai_match_score": 4.5, "ai_total": 7.0, "l6": ""}, {"name": "黄红卫", "ai_dialogs": 23, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "研发一组"}, {"name": "张普明", "ai_dialogs": 100, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "甜品饮料烘焙组"}, {"name": "董浩志", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "贝瑞研发组"}, {"name": "林桃", "ai_dialogs": 11, "ai_match_score": 4.2, "ai_total": 7.0, "l6": "精料组"}]}, "餐饮群总部|业务洞察分析部": {"avg": 7.0, "rows": [{"name": "陈彦溪", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l6": ""}, {"name": "丁菲", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l6": ""}, {"name": "邱雅馨", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}, {"name": "朱俊杰", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}, {"name": "高晓妍", "ai_dialogs": 7, "ai_match_score": 4.9, "ai_total": 7.0, "l6": ""}]}, "餐饮群总部|中式快餐事业本部": {"avg": 6.82, "rows": [{"name": "付奇", "ai_dialogs": 5, "ai_match_score": 4.7, "ai_total": 4.0, "l6": "中式快餐营运推进及训练部"}, {"name": "范欢欢", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "中式快餐营运推进及训练部"}, {"name": "罗金林", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}, {"name": "刘勇", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "中式快餐营运推进及训练部"}, {"name": "张昌荣", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "中式快餐营运推进及训练部"}, {"name": "李俊", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "中式快餐开发加盟拓展部"}, {"name": "王馨", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "肖秋勇", "ai_dialogs": 12, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "袁玉霞", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "中式快餐营运推进及训练部"}, {"name": "张嘉懿", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "诸逸婧", "ai_dialogs": 13, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "康浩", "ai_dialogs": 8, "ai_match_score": 4.9, "ai_total": 7.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "王美琴", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "中式快餐营运推进及训练部"}, {"name": "黄雯薇", "ai_dialogs": 11, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "徐俊", "ai_dialogs": 11, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "陈圣杰", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "中式快餐开发加盟拓展部"}, {"name": "庞相勇", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l6": ""}]}, "餐饮群总部|总经办": {"avg": 5.5, "rows": [{"name": "钱骏", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l6": ""}, {"name": "姚磊", "ai_dialogs": 4, "ai_match_score": 3.5, "ai_total": 4.0, "l6": ""}]}, "大TQ总部|大TQ人力发展中心": {"avg": 7.0, "rows": [{"name": "张神杰", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "莫启荣", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "戴佳炜", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "经珊", "ai_dialogs": 29, "ai_match_score": 4.9, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "金世杰", "ai_dialogs": 8, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "张墨琦", "ai_dialogs": 26, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "刘颖", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "张林波", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "王影", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "杨颖蓉", "ai_dialogs": 26, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "黄健", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "陆磊", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "尤优", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "王洁", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l6": ""}, {"name": "孙嘉仪", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ业务支持组"}, {"name": "高敏慈", "ai_dialogs": 25, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}]}, "大TQ总部|大TQ财务中心": {"avg": 5.12, "rows": [{"name": "程文静", "ai_dialogs": 17, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "高程", "ai_dialogs": 24, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "陈琳丽", "ai_dialogs": 12, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "高宇", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "王海花", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "付宇佳", "ai_dialogs": 1, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ账务组"}, {"name": "卞枭", "ai_dialogs": 4, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ账务组"}, {"name": "姜妍", "ai_dialogs": 2, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ账务组"}, {"name": "单海燕", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "郁文佳", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "邢艳辉", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "郁欢", "ai_dialogs": 12, "ai_match_score": 4.0, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "张佳燕", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "刘燕傧", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ账务组"}, {"name": "聂艳萍", "ai_dialogs": 5, "ai_match_score": 4.8, "ai_total": 4.0, "l6": "大TQ账务组"}, {"name": "潘翔", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "刘洋", "ai_dialogs": 14, "ai_match_score": 4.3, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "曹宜婧", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "朱婉婷", "ai_dialogs": 0, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ账务组"}, {"name": "易超", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "施汉杰", "ai_dialogs": 2, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ账务组"}, {"name": "杨良奎", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "李龙", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}, {"name": "陈皖", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ账务组"}]}, "大TQ总部|大TQ食品安全中心": {"avg": 6.53, "rows": [{"name": "花艳", "ai_dialogs": 4, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ门店组"}, {"name": "董路路", "ai_dialogs": 12, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "大TQ门店组"}, {"name": "王晴", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "龚旭", "ai_dialogs": 10, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "沙云涛", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "杨欣", "ai_dialogs": 11, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "卞海燕", "ai_dialogs": 17, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "仲菲", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "王昌宁", "ai_dialogs": 8, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "郭震", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "江居杰", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "郭建伟", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "侯万里", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ工厂组"}, {"name": "顾军", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ门店组"}, {"name": "邓云", "ai_dialogs": 27, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}]}, "大TQ总部|大TQ执行长办公室": {"avg": 7.0, "rows": [{"name": "梁美玲", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ经营企划组"}, {"name": "刘星辰", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ经营企划组"}, {"name": "高耀", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ经营企划组"}, {"name": "熊淑梅", "ai_dialogs": 31, "ai_match_score": 4.7, "ai_total": 7.0, "l6": "大TQ经营企划组"}, {"name": "崔凯军", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}]}, "大TQ总部|大TQ法务及合规部": {"avg": 4.5, "rows": [{"name": "庄映虹", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l6": "大TQ法务组"}, {"name": "赵丹", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l6": "大TQ合规及内控组"}, {"name": "顾凯莉", "ai_dialogs": 5, "ai_match_score": 4.8, "ai_total": 4.0, "l6": "大TQ合规及内控组"}, {"name": "丁成刚", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l6": "大TQ法务组"}]}, "大TQ总部|大TQ执董办公室": {"avg": 7.0, "rows": [{"name": "师晓磊", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l6": ""}]}}, "all": [{"name": "吴丹", "ai_dialogs": 20, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": ""}, {"name": "张神杰", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "莫启荣", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "苏慧", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "丁昊", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "胡镇", "ai_dialogs": 7, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "王悦", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "杨光", "ai_dialogs": 11, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "姚智捷", "ai_dialogs": 27, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "王寅", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "王韦", "ai_dialogs": 19, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数据中台小组"}, {"name": "候小云", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "程文静", "ai_dialogs": 17, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "吴斌", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "刘红莉", "ai_dialogs": 14, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "贝瑞研发组"}, {"name": "蒋冰倩", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "郭晓菁", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "吴秋萍", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "李晓波", "ai_dialogs": 25, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "屠璐丹", "ai_dialogs": 15, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "唐麒俊", "ai_dialogs": 8, "ai_match_score": 4.9, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "陈文", "ai_dialogs": 1, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "甜品饮料烘焙组"}, {"name": "李沫", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "陈彦溪", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "袁吉祥", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "徐杨祯", "ai_dialogs": 8, "ai_match_score": 4.9, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "田正良", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发二组"}, {"name": "戴佳炜", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "汪诗新", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "张晓丹", "ai_dialogs": 16, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "杨浩", "ai_dialogs": 10, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "张凯芸", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "付奇", "ai_dialogs": 5, "ai_match_score": 4.7, "ai_total": 4.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "潘明玥", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "范欢欢", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "郑建鑫", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "李德伟", "ai_dialogs": 25, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": ""}, {"name": "叶欣", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "陈己秀", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "罗金林", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": ""}, {"name": "顾天宇", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "范伟", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "戚晓峰", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发二组"}, {"name": "厉诚才", "ai_dialogs": 23, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智后勤小组"}, {"name": "孙剑", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智后勤小组"}, {"name": "高程", "ai_dialogs": 24, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "陈琳丽", "ai_dialogs": 12, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "高宇", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "郑木旺", "ai_dialogs": 19, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "花艳", "ai_dialogs": 4, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ门店组"}, {"name": "董路路", "ai_dialogs": 12, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ门店组"}, {"name": "曾悦平", "ai_dialogs": 10, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "业务中台小组"}, {"name": "刘博宇", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "刘陈", "ai_dialogs": 11, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "甜品饮料烘焙组"}, {"name": "李江", "ai_dialogs": 11, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "王煜云", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "孙欢", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "马颖涯", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "刘逸之", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "李晨浩", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "李楠", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "徐心怡", "ai_dialogs": 5, "ai_match_score": 4.7, "ai_total": 4.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "罗智隆", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "王海花", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "付宇佳", "ai_dialogs": 1, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "卞枭", "ai_dialogs": 4, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "梁美玲", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "王晴", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "姜妍", "ai_dialogs": 2, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "文宜南", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "经珊", "ai_dialogs": 29, "ai_match_score": 4.9, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "龚旭", "ai_dialogs": 10, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "沙云涛", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "杨欣", "ai_dialogs": 11, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "单海燕", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "郁文佳", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "刘勇", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "王轶婷", "ai_dialogs": 14, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "庄映虹", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ法务组"}, {"name": "刘星辰", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "钱骏", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "总经办", "l6": ""}, {"name": "邢艳辉", "ai_dialogs": 14, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "赵丹", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ合规及内控组"}, {"name": "卞海燕", "ai_dialogs": 17, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "张昌荣", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "郁欢", "ai_dialogs": 12, "ai_match_score": 4.0, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "仲菲", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "于俊", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "李俊", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐开发加盟拓展部"}, {"name": "韩治刚", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "精料组"}, {"name": "王昌宁", "ai_dialogs": 8, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "郭震", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "江居杰", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "郭建伟", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "张佳燕", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "刘燕傧", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "聂艳萍", "ai_dialogs": 5, "ai_match_score": 4.8, "ai_total": 4.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "高耀", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "陈丽", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": ""}, {"name": "顾凯莉", "ai_dialogs": 5, "ai_match_score": 4.8, "ai_total": 4.0, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ合规及内控组"}, {"name": "潘翔", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "吕韦辰", "ai_dialogs": 18, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": ""}, {"name": "谢春雷", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "俞敏毓", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "金世杰", "ai_dialogs": 8, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "杨建涛", "ai_dialogs": 20, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "张墨琦", "ai_dialogs": 26, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "张艳莉", "ai_dialogs": 18, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "刘颖", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "侯万里", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "雷婷", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "张梅", "ai_dialogs": 22, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "张雪冬", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数据中台小组"}, {"name": "刘云霞", "ai_dialogs": 14, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数据中台小组"}, {"name": "王馨", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "肖秋勇", "ai_dialogs": 12, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "庞科", "ai_dialogs": 22, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "黄红卫", "ai_dialogs": 23, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "张林波", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "袁玉霞", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "张嘉懿", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "丁菲", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "诸逸婧", "ai_dialogs": 13, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "刘洋", "ai_dialogs": 14, "ai_match_score": 4.3, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "丁成刚", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ法务组"}, {"name": "康浩", "ai_dialogs": 8, "ai_match_score": 4.9, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "曹宜婧", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "朱婉婷", "ai_dialogs": 0, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "张普明", "ai_dialogs": 100, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "甜品饮料烘焙组"}, {"name": "师晓磊", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ执董办公室", "l6": ""}, {"name": "王美琴", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "易超", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "邱雅馨", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "黄雯薇", "ai_dialogs": 11, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "施汉杰", "ai_dialogs": 2, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "董浩志", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "贝瑞研发组"}, {"name": "杨良奎", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "徐俊", "ai_dialogs": 11, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "赵宏鑫", "ai_dialogs": 58, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "施晨怡", "ai_dialogs": 15, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "邰浩宇", "ai_dialogs": 13, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "李龙", "ai_dialogs": 7, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "赵园园", "ai_dialogs": 23, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "陈靖贻", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "黄梦婷", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "柳俊秀", "ai_dialogs": 9, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "和芳瑜", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "朱俊杰", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "郭振男", "ai_dialogs": 23, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "邱集锐", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "姜星辰", "ai_dialogs": 13, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "沈学", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "业务中台小组"}, {"name": "贾夕尧", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "王艳辉", "ai_dialogs": 18, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智后勤小组"}, {"name": "钟鹤翎", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "林桃", "ai_dialogs": 11, "ai_match_score": 4.2, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "精料组"}, {"name": "方园", "ai_dialogs": 26, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "陈圣杰", "ai_dialogs": 6, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐开发加盟拓展部"}, {"name": "张思敏", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "王婷", "ai_dialogs": 26, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "高晓妍", "ai_dialogs": 7, "ai_match_score": 4.9, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "顾军", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ门店组"}, {"name": "陈皖", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "王丽婷", "ai_dialogs": 10, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "亚尔", "ai_dialogs": 5, "ai_match_score": 4.8, "ai_total": 4.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "姚磊", "ai_dialogs": 4, "ai_match_score": 3.5, "ai_total": 4.0, "l4": "餐饮群总部", "l5": "总经办", "l6": ""}, {"name": "杨杏平", "ai_dialogs": 6, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "王影", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "杨颖蓉", "ai_dialogs": 26, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "熊淑梅", "ai_dialogs": 31, "ai_match_score": 4.7, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "黄健", "ai_dialogs": 9, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "邓云", "ai_dialogs": 27, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": ""}, {"name": "方丽堃", "ai_dialogs": 3, "ai_match_score": 1.5, "ai_total": 0.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "刘扬", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "姬文林", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "张伟", "ai_dialogs": 19, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "陆磊", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "李纯冬", "ai_dialogs": 12, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "尤优", "ai_dialogs": 16, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "王洁", "ai_dialogs": 8, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": ""}, {"name": "孙嘉仪", "ai_dialogs": 8, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "庞相勇", "ai_dialogs": 12, "ai_match_score": 4.5, "ai_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": ""}, {"name": "崔凯军", "ai_dialogs": 19, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": ""}, {"name": "高敏慈", "ai_dialogs": 25, "ai_match_score": 4.8, "ai_total": 7.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": ""}]}, "doc": {"depts": {"餐饮群总部|数智科技中心": {"avg": 12.22, "rows": [{"name": "吴丹", "doc_create": 9, "doc_relate": 20, "doc_match_score": 4.8, "doc_total": 12.8, "l6": ""}, {"name": "王悦", "doc_create": 7, "doc_relate": 42, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "消费者与数智营销小组"}, {"name": "姚智捷", "doc_create": 6, "doc_relate": 20, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "数智运营小组"}, {"name": "杨光", "doc_create": 10, "doc_relate": 9, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "技术架构小组"}, {"name": "王韦", "doc_create": 4, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数据中台小组"}, {"name": "杨浩", "doc_create": 12, "doc_relate": 65, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "技术架构小组"}, {"name": "袁吉祥", "doc_create": 22, "doc_relate": 37, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数智门店小组"}, {"name": "唐麒俊", "doc_create": 20, "doc_relate": 34, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "云与系统运维小组"}, {"name": "张凯芸", "doc_create": 8, "doc_relate": 25, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "消费者与数智营销小组"}, {"name": "张晓丹", "doc_create": 25, "doc_relate": 45, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "消费者与数智营销小组"}, {"name": "曾悦平", "doc_create": 12, "doc_relate": 21, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "业务中台小组"}, {"name": "沈学", "doc_create": 10, "doc_relate": 29, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "业务中台小组"}, {"name": "顾天宇", "doc_create": 31, "doc_relate": 32, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "技术架构小组"}, {"name": "厉诚才", "doc_create": 5, "doc_relate": 31, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "数智后勤小组"}, {"name": "孙剑", "doc_create": 12, "doc_relate": 22, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "数智后勤小组"}, {"name": "郑木旺", "doc_create": 6, "doc_relate": 11, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "技术架构小组"}, {"name": "徐杨祯", "doc_create": 3, "doc_relate": 8, "doc_match_score": 2.5, "doc_total": 10.5, "l6": "云与系统运维小组"}, {"name": "刘逸之", "doc_create": 13, "doc_relate": 15, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "数智运营小组"}, {"name": "李晨浩", "doc_create": 2, "doc_relate": 21, "doc_match_score": 4.0, "doc_total": 9.0, "l6": "消费者与数智营销小组"}, {"name": "罗智隆", "doc_create": 9, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数智门店小组"}, {"name": "吴斌", "doc_create": 7, "doc_relate": 11, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "云与系统运维小组"}, {"name": "于俊", "doc_create": 13, "doc_relate": 31, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "数智运营小组"}, {"name": "张梅", "doc_create": 5, "doc_relate": 23, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数智门店小组"}, {"name": "张雪冬", "doc_create": 4, "doc_relate": 23, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数据中台小组"}, {"name": "刘云霞", "doc_create": 4, "doc_relate": 10, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数据中台小组"}, {"name": "赵园园", "doc_create": 12, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数智运营小组"}, {"name": "丁昊", "doc_create": 2, "doc_relate": 10, "doc_match_score": 3.0, "doc_total": 8.0, "l6": "云与系统运维小组"}, {"name": "邱集锐", "doc_create": 8, "doc_relate": 47, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "数智门店小组"}, {"name": "王艳辉", "doc_create": 13, "doc_relate": 14, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "数智后勤小组"}, {"name": "魏梦铎", "doc_create": 34, "doc_relate": 45, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "消费者与数智营销小组"}]}, "餐饮群总部|西式快餐事业本部": {"avg": 12.03, "rows": [{"name": "王寅", "doc_create": 11, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "苏慧", "doc_create": 1, "doc_relate": 11, "doc_match_score": 3.5, "doc_total": 8.5, "l6": "西式快餐营运及训练部"}, {"name": "胡镇", "doc_create": 6, "doc_relate": 23, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "候小云", "doc_create": 8, "doc_relate": 24, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "雷婷", "doc_create": 7, "doc_relate": 22, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐本地生活运营部"}, {"name": "屠璐丹", "doc_create": 5, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "蒋冰倩", "doc_create": 3, "doc_relate": 19, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "李沫", "doc_create": 16, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "李晓波", "doc_create": 25, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "叶欣", "doc_create": 6, "doc_relate": 26, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "西式快餐营运及训练部"}, {"name": "郭晓菁", "doc_create": 7, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "李德伟", "doc_create": 4, "doc_relate": 18, "doc_match_score": 3.5, "doc_total": 11.5, "l6": ""}, {"name": "郑建鑫", "doc_create": 8, "doc_relate": 22, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐本地生活运营部"}, {"name": "潘明玥", "doc_create": 3, "doc_relate": 26, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "西式快餐开发加盟拓展部"}, {"name": "马颖涯", "doc_create": 8, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐本地生活运营部"}, {"name": "范伟", "doc_create": 18, "doc_relate": 14, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "西式快餐营运及训练部"}, {"name": "李江", "doc_create": 8, "doc_relate": 21, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "孙欢", "doc_create": 12, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐本地生活运营部"}, {"name": "刘博宇", "doc_create": 8, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐开发加盟拓展部"}, {"name": "李楠", "doc_create": 2, "doc_relate": 13, "doc_match_score": 3.5, "doc_total": 8.5, "l6": "西式快餐营运及训练部"}, {"name": "徐心怡", "doc_create": 8, "doc_relate": 10, "doc_match_score": 3.5, "doc_total": 11.5, "l6": "西式快餐品牌行销部"}, {"name": "王煜云", "doc_create": 6, "doc_relate": 7, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "西式快餐开发加盟拓展部"}, {"name": "文宜南", "doc_create": 4, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐用户运营部"}, {"name": "王轶婷", "doc_create": 14, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "俞敏毓", "doc_create": 1, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "西式快餐品牌行销部"}, {"name": "施晨怡", "doc_create": 10, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "谢春雷", "doc_create": 16, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "杨建涛", "doc_create": 9, "doc_relate": 19, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "张艳莉", "doc_create": 5, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐本地生活运营部"}, {"name": "庞科", "doc_create": 5, "doc_relate": 19, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐营运及训练部"}, {"name": "赵宏鑫", "doc_create": 5, "doc_relate": 9, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "邰浩宇", "doc_create": 3, "doc_relate": 6, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "西式快餐用户运营部"}, {"name": "柳俊秀", "doc_create": 3, "doc_relate": 13, "doc_match_score": 3.5, "doc_total": 11.5, "l6": "西式快餐用户运营部"}, {"name": "和芳瑜", "doc_create": 3, "doc_relate": 16, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐用户运营部"}, {"name": "黄梦婷", "doc_create": 13, "doc_relate": 16, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐用户运营部"}, {"name": "郭振男", "doc_create": 6, "doc_relate": 33, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "西式快餐用户运营部"}, {"name": "亚尔", "doc_create": 4, "doc_relate": 22, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "西式快餐品牌行销部"}, {"name": "贾夕尧", "doc_create": 12, "doc_relate": 25, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "西式快餐用户运营部"}, {"name": "姜星辰", "doc_create": 8, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐用户运营部"}, {"name": "钟鹤翎", "doc_create": 3, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "方园", "doc_create": 6, "doc_relate": 23, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "西式快餐品牌行销部"}, {"name": "张思敏", "doc_create": 7, "doc_relate": 27, "doc_match_score": 3.5, "doc_total": 11.5, "l6": "西式快餐品牌行销部"}, {"name": "王婷", "doc_create": 20, "doc_relate": 44, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "杨杏平", "doc_create": 4, "doc_relate": 31, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "西式快餐品牌行销部"}, {"name": "王丽婷", "doc_create": 3, "doc_relate": 13, "doc_match_score": 3.5, "doc_total": 11.5, "l6": "西式快餐品牌行销部"}, {"name": "方丽堃", "doc_create": 6, "doc_relate": 9, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐品牌行销部"}, {"name": "刘扬", "doc_create": 1, "doc_relate": 40, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "西式快餐品牌行销部"}, {"name": "陈靖贻", "doc_create": 5, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐用户运营部"}, {"name": "姬文林", "doc_create": 4, "doc_relate": 11, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "西式快餐开发加盟拓展部"}, {"name": "张伟", "doc_create": 7, "doc_relate": 41, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "西式快餐开发加盟拓展部"}, {"name": "李纯冬", "doc_create": 0, "doc_relate": 8, "doc_match_score": 3.0, "doc_total": 8.0, "l6": "西式快餐开发加盟拓展部"}]}, "餐饮群总部|研发中心": {"avg": 11.46, "rows": [{"name": "刘红莉", "doc_create": 0, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "贝瑞研发组"}, {"name": "田正良", "doc_create": 0, "doc_relate": 7, "doc_match_score": 2.0, "doc_total": 7.0, "l6": "研发二组"}, {"name": "陈文", "doc_create": 13, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "甜品饮料烘焙组"}, {"name": "陈丽", "doc_create": 6, "doc_relate": 6, "doc_match_score": 3.8, "doc_total": 11.8, "l6": ""}, {"name": "汪诗新", "doc_create": 13, "doc_relate": 12, "doc_match_score": 3.2, "doc_total": 11.2, "l6": "研发一组"}, {"name": "吴秋萍", "doc_create": 12, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "研发一组"}, {"name": "陈己秀", "doc_create": 8, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "研发一组"}, {"name": "戚晓峰", "doc_create": 9, "doc_relate": 15, "doc_match_score": 3.0, "doc_total": 11.0, "l6": "研发二组"}, {"name": "刘陈", "doc_create": 4, "doc_relate": 7, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "甜品饮料烘焙组"}, {"name": "郑宏谟", "doc_create": 3, "doc_relate": 13, "doc_match_score": 3.0, "doc_total": 11.0, "l6": ""}, {"name": "吕韦辰", "doc_create": 4, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l6": ""}, {"name": "黄红卫", "doc_create": 4, "doc_relate": 5, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "研发一组"}, {"name": "张普明", "doc_create": 8, "doc_relate": 10, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "甜品饮料烘焙组"}, {"name": "董浩志", "doc_create": 2, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "贝瑞研发组"}, {"name": "韩治刚", "doc_create": 5, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "精料组"}, {"name": "林桃", "doc_create": 10, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "精料组"}]}, "餐饮群总部|中式快餐事业本部": {"avg": 9.84, "rows": [{"name": "范欢欢", "doc_create": 5, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "中式快餐营运推进及训练部"}, {"name": "付奇", "doc_create": 1, "doc_relate": 7, "doc_match_score": 3.5, "doc_total": 8.5, "l6": "中式快餐营运推进及训练部"}, {"name": "罗金林", "doc_create": 2, "doc_relate": 8, "doc_match_score": 2.9, "doc_total": 7.9, "l6": ""}, {"name": "陈圣杰", "doc_create": 4, "doc_relate": 10, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "中式快餐开发加盟拓展部"}, {"name": "刘勇", "doc_create": 1, "doc_relate": 6, "doc_match_score": 4.8, "doc_total": 9.8, "l6": "中式快餐营运推进及训练部"}, {"name": "张昌荣", "doc_create": 0, "doc_relate": 9, "doc_match_score": 2.0, "doc_total": 7.0, "l6": "中式快餐营运推进及训练部"}, {"name": "李俊", "doc_create": 1, "doc_relate": 9, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "中式快餐开发加盟拓展部"}, {"name": "诸逸婧", "doc_create": 4, "doc_relate": 3, "doc_match_score": 3.5, "doc_total": 6.5, "l6": "中式快餐品牌及用户运营部"}, {"name": "王馨", "doc_create": 6, "doc_relate": 6, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "中式快餐品牌及用户运营部"}, {"name": "肖秋勇", "doc_create": 6, "doc_relate": 3, "doc_match_score": 3.5, "doc_total": 6.5, "l6": "中式快餐品牌及用户运营部"}, {"name": "袁玉霞", "doc_create": 2, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "中式快餐营运推进及训练部"}, {"name": "张嘉懿", "doc_create": 7, "doc_relate": 3, "doc_match_score": 3.0, "doc_total": 6.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "王美琴", "doc_create": 2, "doc_relate": 10, "doc_match_score": 3.5, "doc_total": 8.5, "l6": "中式快餐营运推进及训练部"}, {"name": "黄雯薇", "doc_create": 12, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "中式快餐品牌及用户运营部"}, {"name": "康浩", "doc_create": 6, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "中式快餐品牌及用户运营部"}, {"name": "徐俊", "doc_create": 3, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "中式快餐品牌及用户运营部"}, {"name": "庞相勇", "doc_create": 7, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l6": ""}]}, "餐饮群总部|业务洞察分析部": {"avg": 11.7, "rows": [{"name": "陈彦溪", "doc_create": 3, "doc_relate": 3, "doc_match_score": 4.5, "doc_total": 7.5, "l6": ""}, {"name": "丁菲", "doc_create": 3, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l6": ""}, {"name": "邱雅馨", "doc_create": 6, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l6": ""}, {"name": "朱俊杰", "doc_create": 6, "doc_relate": 20, "doc_match_score": 5.0, "doc_total": 13.0, "l6": ""}, {"name": "高晓妍", "doc_create": 10, "doc_relate": 8, "doc_match_score": 5.0, "doc_total": 13.0, "l6": ""}]}, "餐饮群总部|总经办": {"avg": 10.5, "rows": [{"name": "钱骏", "doc_create": 4, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l6": ""}, {"name": "姚磊", "doc_create": 0, "doc_relate": 10, "doc_match_score": 3.5, "doc_total": 8.5, "l6": ""}]}, "大TQ总部|大TQ人力发展中心": {"avg": 10.95, "rows": [{"name": "张神杰", "doc_create": 7, "doc_relate": 21, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ业务支持组"}, {"name": "莫启荣", "doc_create": 17, "doc_relate": 30, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ业务支持组"}, {"name": "戴佳炜", "doc_create": 13, "doc_relate": 10, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ业务支持组"}, {"name": "经珊", "doc_create": 9, "doc_relate": 12, "doc_match_score": 3.8, "doc_total": 11.8, "l6": "大TQ业务支持组"}, {"name": "金世杰", "doc_create": 8, "doc_relate": 15, "doc_match_score": 2.5, "doc_total": 10.5, "l6": "大TQ业务支持组"}, {"name": "张墨琦", "doc_create": 13, "doc_relate": 11, "doc_match_score": 3.0, "doc_total": 11.0, "l6": "大TQ业务支持组"}, {"name": "刘颖", "doc_create": 0, "doc_relate": 6, "doc_match_score": 2.8, "doc_total": 7.8, "l6": "大TQ业务支持组"}, {"name": "张林波", "doc_create": 4, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "大TQ业务支持组"}, {"name": "王影", "doc_create": 8, "doc_relate": 10, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ业务支持组"}, {"name": "杨颖蓉", "doc_create": 17, "doc_relate": 21, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ业务支持组"}, {"name": "黄健", "doc_create": 6, "doc_relate": 9, "doc_match_score": 3.5, "doc_total": 11.5, "l6": "大TQ业务支持组"}, {"name": "陆磊", "doc_create": 3, "doc_relate": 3, "doc_match_score": 4.5, "doc_total": 7.5, "l6": "大TQ业务支持组"}, {"name": "王洁", "doc_create": 0, "doc_relate": 17, "doc_match_score": 2.5, "doc_total": 7.5, "l6": ""}, {"name": "尤优", "doc_create": 4, "doc_relate": 13, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ业务支持组"}, {"name": "孙嘉仪", "doc_create": 5, "doc_relate": 13, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "大TQ业务支持组"}, {"name": "高敏慈", "doc_create": 3, "doc_relate": 4, "doc_match_score": 4.7, "doc_total": 7.7, "l6": ""}]}, "大TQ总部|大TQ财务中心": {"avg": 10.85, "rows": [{"name": "程文静", "doc_create": 2, "doc_relate": 4, "doc_match_score": 2.5, "doc_total": 2.5, "l6": "大TQ账务组"}, {"name": "高程", "doc_create": 10, "doc_relate": 19, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "陈琳丽", "doc_create": 6, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "高宇", "doc_create": 6, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "王海花", "doc_create": 5, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "付宇佳", "doc_create": 10, "doc_relate": 13, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "大TQ账务组"}, {"name": "卞枭", "doc_create": 3, "doc_relate": 7, "doc_match_score": 3.5, "doc_total": 11.5, "l6": "大TQ账务组"}, {"name": "姜妍", "doc_create": 3, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "大TQ账务组"}, {"name": "郁文佳", "doc_create": 5, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "单海燕", "doc_create": 3, "doc_relate": 4, "doc_match_score": 2.5, "doc_total": 5.5, "l6": "大TQ账务组"}, {"name": "邢艳辉", "doc_create": 3, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "郁欢", "doc_create": 1, "doc_relate": 1, "doc_match_score": 3.5, "doc_total": 3.5, "l6": "大TQ账务组"}, {"name": "张佳燕", "doc_create": 11, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "聂艳萍", "doc_create": 7, "doc_relate": 16, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ账务组"}, {"name": "刘燕傧", "doc_create": 8, "doc_relate": 11, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "潘翔", "doc_create": 2, "doc_relate": 13, "doc_match_score": 2.5, "doc_total": 7.5, "l6": "大TQ账务组"}, {"name": "施汉杰", "doc_create": 8, "doc_relate": 12, "doc_match_score": 2.5, "doc_total": 10.5, "l6": "大TQ账务组"}, {"name": "易超", "doc_create": 8, "doc_relate": 12, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "大TQ账务组"}, {"name": "刘洋", "doc_create": 13, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "朱婉婷", "doc_create": 9, "doc_relate": 11, "doc_match_score": 5.0, "doc_total": 13.0, "l6": "大TQ账务组"}, {"name": "曹宜婧", "doc_create": 2, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "大TQ账务组"}, {"name": "杨良奎", "doc_create": 7, "doc_relate": 26, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}, {"name": "李龙", "doc_create": 3, "doc_relate": 7, "doc_match_score": 2.5, "doc_total": 10.5, "l6": "大TQ账务组"}, {"name": "陈皖", "doc_create": 9, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ账务组"}]}, "大TQ总部|大TQ食品安全中心": {"avg": 11.71, "rows": [{"name": "董路路", "doc_create": 4, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ门店组"}, {"name": "龚旭", "doc_create": 1, "doc_relate": 7, "doc_match_score": 3.5, "doc_total": 8.5, "l6": "大TQ工厂组"}, {"name": "仲菲", "doc_create": 2, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 9.5, "l6": "大TQ工厂组"}, {"name": "沙云涛", "doc_create": 3, "doc_relate": 16, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ工厂组"}, {"name": "王晴", "doc_create": 8, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ工厂组"}, {"name": "杨欣", "doc_create": 9, "doc_relate": 12, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ工厂组"}, {"name": "卞海燕", "doc_create": 6, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ工厂组"}, {"name": "王昌宁", "doc_create": 3, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ工厂组"}, {"name": "郭震", "doc_create": 3, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ工厂组"}, {"name": "郭建伟", "doc_create": 3, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ工厂组"}, {"name": "江居杰", "doc_create": 4, "doc_relate": 9, "doc_match_score": 4.0, "doc_total": 12.0, "l6": "大TQ工厂组"}, {"name": "花艳", "doc_create": 3, "doc_relate": 3, "doc_match_score": 4.5, "doc_total": 7.5, "l6": "大TQ门店组"}, {"name": "侯万里", "doc_create": 6, "doc_relate": 8, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ工厂组"}, {"name": "顾军", "doc_create": 7, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ门店组"}, {"name": "邓云", "doc_create": 5, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l6": ""}]}, "大TQ总部|大TQ执行长办公室": {"avg": 12.36, "rows": [{"name": "梁美玲", "doc_create": 9, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ经营企划组"}, {"name": "刘星辰", "doc_create": 7, "doc_relate": 9, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ经营企划组"}, {"name": "高耀", "doc_create": 7, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ经营企划组"}, {"name": "熊淑梅", "doc_create": 6, "doc_relate": 9, "doc_match_score": 3.5, "doc_total": 11.5, "l6": "大TQ经营企划组"}, {"name": "崔凯军", "doc_create": 6, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l6": ""}]}, "大TQ总部|大TQ法务及合规部": {"avg": 11.7, "rows": [{"name": "庄映虹", "doc_create": 3, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ法务组"}, {"name": "赵丹", "doc_create": 6, "doc_relate": 5, "doc_match_score": 4.8, "doc_total": 12.8, "l6": "大TQ合规及内控组"}, {"name": "顾凯莉", "doc_create": 1, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 9.0, "l6": "大TQ合规及内控组"}, {"name": "丁成刚", "doc_create": 10, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l6": "大TQ法务组"}]}, "大TQ总部|大TQ执董办公室": {"avg": 12.0, "rows": [{"name": "师晓磊", "doc_create": 4, "doc_relate": 13, "doc_match_score": 4.0, "doc_total": 12.0, "l6": ""}]}}, "all": [{"name": "吴丹", "doc_create": 9, "doc_relate": 20, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": ""}, {"name": "张神杰", "doc_create": 7, "doc_relate": 21, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "王寅", "doc_create": 11, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "王悦", "doc_create": 7, "doc_relate": 42, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "苏慧", "doc_create": 1, "doc_relate": 11, "doc_match_score": 3.5, "doc_total": 8.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "姚智捷", "doc_create": 6, "doc_relate": 20, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "莫启荣", "doc_create": 17, "doc_relate": 30, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "刘红莉", "doc_create": 0, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "贝瑞研发组"}, {"name": "戴佳炜", "doc_create": 13, "doc_relate": 10, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "杨光", "doc_create": 10, "doc_relate": 9, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "程文静", "doc_create": 2, "doc_relate": 4, "doc_match_score": 2.5, "doc_total": 2.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "王韦", "doc_create": 4, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数据中台小组"}, {"name": "胡镇", "doc_create": 6, "doc_relate": 23, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "候小云", "doc_create": 8, "doc_relate": 24, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "雷婷", "doc_create": 7, "doc_relate": 22, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "屠璐丹", "doc_create": 5, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "杨浩", "doc_create": 12, "doc_relate": 65, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "蒋冰倩", "doc_create": 3, "doc_relate": 19, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "李沫", "doc_create": 16, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "李晓波", "doc_create": 25, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "袁吉祥", "doc_create": 22, "doc_relate": 37, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "田正良", "doc_create": 0, "doc_relate": 7, "doc_match_score": 2.0, "doc_total": 7.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发二组"}, {"name": "陈文", "doc_create": 13, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "甜品饮料烘焙组"}, {"name": "叶欣", "doc_create": 6, "doc_relate": 26, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "郭晓菁", "doc_create": 7, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "范欢欢", "doc_create": 5, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "唐麒俊", "doc_create": 20, "doc_relate": 34, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "陈彦溪", "doc_create": 3, "doc_relate": 3, "doc_match_score": 4.5, "doc_total": 7.5, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "李德伟", "doc_create": 4, "doc_relate": 18, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": ""}, {"name": "陈丽", "doc_create": 6, "doc_relate": 6, "doc_match_score": 3.8, "doc_total": 11.8, "l4": "餐饮群总部", "l5": "研发中心", "l6": ""}, {"name": "郑建鑫", "doc_create": 8, "doc_relate": 22, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "张凯芸", "doc_create": 8, "doc_relate": 25, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "张晓丹", "doc_create": 25, "doc_relate": 45, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "汪诗新", "doc_create": 13, "doc_relate": 12, "doc_match_score": 3.2, "doc_total": 11.2, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "曾悦平", "doc_create": 12, "doc_relate": 21, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "业务中台小组"}, {"name": "吴秋萍", "doc_create": 12, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "付奇", "doc_create": 1, "doc_relate": 7, "doc_match_score": 3.5, "doc_total": 8.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "潘明玥", "doc_create": 3, "doc_relate": 26, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "沈学", "doc_create": 10, "doc_relate": 29, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "业务中台小组"}, {"name": "陈己秀", "doc_create": 8, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "罗金林", "doc_create": 2, "doc_relate": 8, "doc_match_score": 2.9, "doc_total": 7.9, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": ""}, {"name": "马颖涯", "doc_create": 8, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "范伟", "doc_create": 18, "doc_relate": 14, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "顾天宇", "doc_create": 31, "doc_relate": 32, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "戚晓峰", "doc_create": 9, "doc_relate": 15, "doc_match_score": 3.0, "doc_total": 11.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发二组"}, {"name": "厉诚才", "doc_create": 5, "doc_relate": 31, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智后勤小组"}, {"name": "孙剑", "doc_create": 12, "doc_relate": 22, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智后勤小组"}, {"name": "高程", "doc_create": 10, "doc_relate": 19, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "陈琳丽", "doc_create": 6, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "高宇", "doc_create": 6, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "郑木旺", "doc_create": 6, "doc_relate": 11, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "技术架构小组"}, {"name": "徐杨祯", "doc_create": 3, "doc_relate": 8, "doc_match_score": 2.5, "doc_total": 10.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "李江", "doc_create": 8, "doc_relate": 21, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "董路路", "doc_create": 4, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ门店组"}, {"name": "刘陈", "doc_create": 4, "doc_relate": 7, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": "甜品饮料烘焙组"}, {"name": "孙欢", "doc_create": 12, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "刘博宇", "doc_create": 8, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "刘逸之", "doc_create": 13, "doc_relate": 15, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "李晨浩", "doc_create": 2, "doc_relate": 21, "doc_match_score": 4.0, "doc_total": 9.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "李楠", "doc_create": 2, "doc_relate": 13, "doc_match_score": 3.5, "doc_total": 8.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "徐心怡", "doc_create": 8, "doc_relate": 10, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "王煜云", "doc_create": 6, "doc_relate": 7, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "陈圣杰", "doc_create": 4, "doc_relate": 10, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐开发加盟拓展部"}, {"name": "刘勇", "doc_create": 1, "doc_relate": 6, "doc_match_score": 4.8, "doc_total": 9.8, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "罗智隆", "doc_create": 9, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "王海花", "doc_create": 5, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "龚旭", "doc_create": 1, "doc_relate": 7, "doc_match_score": 3.5, "doc_total": 8.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "梁美玲", "doc_create": 9, "doc_relate": 14, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "仲菲", "doc_create": 2, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "付宇佳", "doc_create": 10, "doc_relate": 13, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "卞枭", "doc_create": 3, "doc_relate": 7, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "姜妍", "doc_create": 3, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "文宜南", "doc_create": 4, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "经珊", "doc_create": 9, "doc_relate": 12, "doc_match_score": 3.8, "doc_total": 11.8, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "沙云涛", "doc_create": 3, "doc_relate": 16, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "郁文佳", "doc_create": 5, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "王晴", "doc_create": 8, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "单海燕", "doc_create": 3, "doc_relate": 4, "doc_match_score": 2.5, "doc_total": 5.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "杨欣", "doc_create": 9, "doc_relate": 12, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "刘星辰", "doc_create": 7, "doc_relate": 9, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "庄映虹", "doc_create": 3, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ法务组"}, {"name": "郑宏谟", "doc_create": 3, "doc_relate": 13, "doc_match_score": 3.0, "doc_total": 11.0, "l4": "餐饮群总部", "l5": "研发中心", "l6": ""}, {"name": "吴斌", "doc_create": 7, "doc_relate": 11, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "王轶婷", "doc_create": 14, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "邢艳辉", "doc_create": 3, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "钱骏", "doc_create": 4, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "总经办", "l6": ""}, {"name": "赵丹", "doc_create": 6, "doc_relate": 5, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ合规及内控组"}, {"name": "卞海燕", "doc_create": 6, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "张昌荣", "doc_create": 0, "doc_relate": 9, "doc_match_score": 2.0, "doc_total": 7.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "郁欢", "doc_create": 1, "doc_relate": 1, "doc_match_score": 3.5, "doc_total": 3.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "于俊", "doc_create": 13, "doc_relate": 31, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "李俊", "doc_create": 1, "doc_relate": 9, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐开发加盟拓展部"}, {"name": "俞敏毓", "doc_create": 1, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "施晨怡", "doc_create": 10, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "王昌宁", "doc_create": 3, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "郭震", "doc_create": 3, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "郭建伟", "doc_create": 3, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "江居杰", "doc_create": 4, "doc_relate": 9, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "张佳燕", "doc_create": 11, "doc_relate": 7, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "聂艳萍", "doc_create": 7, "doc_relate": 16, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "刘燕傧", "doc_create": 8, "doc_relate": 11, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "花艳", "doc_create": 3, "doc_relate": 3, "doc_match_score": 4.5, "doc_total": 7.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ门店组"}, {"name": "高耀", "doc_create": 7, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "顾凯莉", "doc_create": 1, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 9.0, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ合规及内控组"}, {"name": "潘翔", "doc_create": 2, "doc_relate": 13, "doc_match_score": 2.5, "doc_total": 7.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "吕韦辰", "doc_create": 4, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": ""}, {"name": "谢春雷", "doc_create": 16, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "金世杰", "doc_create": 8, "doc_relate": 15, "doc_match_score": 2.5, "doc_total": 10.5, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "杨建涛", "doc_create": 9, "doc_relate": 19, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "张墨琦", "doc_create": 13, "doc_relate": 11, "doc_match_score": 3.0, "doc_total": 11.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "张艳莉", "doc_create": 5, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐本地生活运营部"}, {"name": "刘颖", "doc_create": 0, "doc_relate": 6, "doc_match_score": 2.8, "doc_total": 7.8, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "施汉杰", "doc_create": 8, "doc_relate": 12, "doc_match_score": 2.5, "doc_total": 10.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "侯万里", "doc_create": 6, "doc_relate": 8, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ工厂组"}, {"name": "张梅", "doc_create": 5, "doc_relate": 23, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "诸逸婧", "doc_create": 4, "doc_relate": 3, "doc_match_score": 3.5, "doc_total": 6.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "张雪冬", "doc_create": 4, "doc_relate": 23, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数据中台小组"}, {"name": "王馨", "doc_create": 6, "doc_relate": 6, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "庞科", "doc_create": 5, "doc_relate": 19, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐营运及训练部"}, {"name": "刘云霞", "doc_create": 4, "doc_relate": 10, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数据中台小组"}, {"name": "肖秋勇", "doc_create": 6, "doc_relate": 3, "doc_match_score": 3.5, "doc_total": 6.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "黄红卫", "doc_create": 4, "doc_relate": 5, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "研发中心", "l6": "研发一组"}, {"name": "张林波", "doc_create": 4, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "袁玉霞", "doc_create": 2, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "张嘉懿", "doc_create": 7, "doc_relate": 3, "doc_match_score": 3.0, "doc_total": 6.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "丁菲", "doc_create": 3, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "易超", "doc_create": 8, "doc_relate": 12, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "丁成刚", "doc_create": 10, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ法务及合规部", "l6": "大TQ法务组"}, {"name": "刘洋", "doc_create": 13, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "朱婉婷", "doc_create": 9, "doc_relate": 11, "doc_match_score": 5.0, "doc_total": 13.0, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "邱雅馨", "doc_create": 6, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "曹宜婧", "doc_create": 2, "doc_relate": 25, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "师晓磊", "doc_create": 4, "doc_relate": 13, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "大TQ总部", "l5": "大TQ执董办公室", "l6": ""}, {"name": "张普明", "doc_create": 8, "doc_relate": 10, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "甜品饮料烘焙组"}, {"name": "王美琴", "doc_create": 2, "doc_relate": 10, "doc_match_score": 3.5, "doc_total": 8.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐营运推进及训练部"}, {"name": "黄雯薇", "doc_create": 12, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "康浩", "doc_create": 6, "doc_relate": 6, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "杨良奎", "doc_create": 7, "doc_relate": 26, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "徐俊", "doc_create": 3, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": "中式快餐品牌及用户运营部"}, {"name": "董浩志", "doc_create": 2, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "贝瑞研发组"}, {"name": "李龙", "doc_create": 3, "doc_relate": 7, "doc_match_score": 2.5, "doc_total": 10.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "赵宏鑫", "doc_create": 5, "doc_relate": 9, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "赵园园", "doc_create": 12, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智运营小组"}, {"name": "韩治刚", "doc_create": 5, "doc_relate": 6, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "精料组"}, {"name": "丁昊", "doc_create": 2, "doc_relate": 10, "doc_match_score": 3.0, "doc_total": 8.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "云与系统运维小组"}, {"name": "邰浩宇", "doc_create": 3, "doc_relate": 6, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "柳俊秀", "doc_create": 3, "doc_relate": 13, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "和芳瑜", "doc_create": 3, "doc_relate": 16, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "黄梦婷", "doc_create": 13, "doc_relate": 16, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "邱集锐", "doc_create": 8, "doc_relate": 47, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智门店小组"}, {"name": "郭振男", "doc_create": 6, "doc_relate": 33, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "朱俊杰", "doc_create": 6, "doc_relate": 20, "doc_match_score": 5.0, "doc_total": 13.0, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "亚尔", "doc_create": 4, "doc_relate": 22, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "贾夕尧", "doc_create": 12, "doc_relate": 25, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "姜星辰", "doc_create": 8, "doc_relate": 35, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "王艳辉", "doc_create": 13, "doc_relate": 14, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "数智后勤小组"}, {"name": "王影", "doc_create": 8, "doc_relate": 10, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "林桃", "doc_create": 10, "doc_relate": 5, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "研发中心", "l6": "精料组"}, {"name": "钟鹤翎", "doc_create": 3, "doc_relate": 15, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "方园", "doc_create": 6, "doc_relate": 23, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "张思敏", "doc_create": 7, "doc_relate": 27, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "王婷", "doc_create": 20, "doc_relate": 44, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "高晓妍", "doc_create": 10, "doc_relate": 8, "doc_match_score": 5.0, "doc_total": 13.0, "l4": "餐饮群总部", "l5": "业务洞察分析部", "l6": ""}, {"name": "顾军", "doc_create": 7, "doc_relate": 13, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": "大TQ门店组"}, {"name": "陈皖", "doc_create": 9, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ财务中心", "l6": "大TQ账务组"}, {"name": "姚磊", "doc_create": 0, "doc_relate": 10, "doc_match_score": 3.5, "doc_total": 8.5, "l4": "餐饮群总部", "l5": "总经办", "l6": ""}, {"name": "杨杏平", "doc_create": 4, "doc_relate": 31, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "杨颖蓉", "doc_create": 17, "doc_relate": 21, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "王丽婷", "doc_create": 3, "doc_relate": 13, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "黄健", "doc_create": 6, "doc_relate": 9, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "方丽堃", "doc_create": 6, "doc_relate": 9, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "邓云", "doc_create": 5, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ食品安全中心", "l6": ""}, {"name": "刘扬", "doc_create": 1, "doc_relate": 40, "doc_match_score": 4.5, "doc_total": 9.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐品牌行销部"}, {"name": "陈靖贻", "doc_create": 5, "doc_relate": 12, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐用户运营部"}, {"name": "姬文林", "doc_create": 4, "doc_relate": 11, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "张伟", "doc_create": 7, "doc_relate": 41, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "陆磊", "doc_create": 3, "doc_relate": 3, "doc_match_score": 4.5, "doc_total": 7.5, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "魏梦铎", "doc_create": 34, "doc_relate": 45, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "餐饮群总部", "l5": "数智科技中心", "l6": "消费者与数智营销小组"}, {"name": "李纯冬", "doc_create": 0, "doc_relate": 8, "doc_match_score": 3.0, "doc_total": 8.0, "l4": "餐饮群总部", "l5": "西式快餐事业本部", "l6": "西式快餐开发加盟拓展部"}, {"name": "王洁", "doc_create": 0, "doc_relate": 17, "doc_match_score": 2.5, "doc_total": 7.5, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": ""}, {"name": "尤优", "doc_create": 4, "doc_relate": 13, "doc_match_score": 4.8, "doc_total": 12.8, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "孙嘉仪", "doc_create": 5, "doc_relate": 13, "doc_match_score": 4.0, "doc_total": 12.0, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": "大TQ业务支持组"}, {"name": "熊淑梅", "doc_create": 6, "doc_relate": 9, "doc_match_score": 3.5, "doc_total": 11.5, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": "大TQ经营企划组"}, {"name": "崔凯军", "doc_create": 6, "doc_relate": 8, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "大TQ总部", "l5": "大TQ执行长办公室", "l6": ""}, {"name": "庞相勇", "doc_create": 7, "doc_relate": 18, "doc_match_score": 4.5, "doc_total": 12.5, "l4": "餐饮群总部", "l5": "中式快餐事业本部", "l6": ""}, {"name": "高敏慈", "doc_create": 3, "doc_relate": 4, "doc_match_score": 4.7, "doc_total": 7.7, "l4": "大TQ总部", "l5": "大TQ人力发展中心", "l6": ""}]}};
+
+// ==================== HELPERS ====================
+function getScoreClass(val, max) {
+  const pct = val / max;
+  if (pct >= 0.85) return 'score-high';
+  if (pct >= 0.5) return 'score-mid';
+  return 'score-low';
+}
+function getAvgClass(avg, max) {
+  if (avg >= max * 0.85) return 'avg-high';
+  if (avg >= max * 0.5) return 'avg-mid';
+  return 'avg-low';
+}
+function rankBadge(rank) {
+  if (rank === 1) return '<span class="rank-badge rank-1">🥇</span>';
+  if (rank === 2) return '<span class="rank-badge rank-2">🥈</span>';
+  if (rank === 3) return '<span class="rank-badge rank-3">🥉</span>';
+  return `<span class="rank-badge rank-default">${rank}</span>`;
+}
+function scoreCell(val, max) {
+  return `<span class="score-cell ${getScoreClass(val,max)}">${val.toFixed(1)}</span>`;
+}
+function flagFail(cond) {
+  return cond ? '' : '<span class="flag flag-fail">不达标</span>';
+}
+function flagPass(cond) {
+  return cond ? '<span class="flag flag-pass">✓</span>' : '';
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+function dialogFlag(val) { return val >= 6 ? flagPass(true) : flagFail(false); }
+function docCreateFlag(val) { return val >= 3 ? flagPass(true) : flagFail(false); }
+function docRelateFlag(val) { return val >= 5 ? flagPass(true) : flagFail(false); }
+
+// ==================== NAVIGATION ====================
+function switchSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  document.querySelector(`[data-section="${id}"]`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function switchTab(btn, panelId) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.closest('.card-body').querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ==================== OVERVIEW STATS ====================
+function renderOverview() {
+  const aiAll = RAW.ai.all;
+  const docAll = RAW.doc.all;
+
+  const aiAvg = (aiAll.reduce((s,r) => s+r.ai_total, 0) / aiAll.length).toFixed(2);
+  const aiMax = 7;
+  const aiFull = aiAll.filter(r => r.ai_total >= aiMax * 0.98).length;
+  const aiFail = aiAll.filter(r => r.ai_total < aiMax * 0.3).length;
+  const aiDialogFail = aiAll.filter(r => r.ai_dialogs < 6).length;
+  const aiMatchFail = aiAll.filter(r => r.ai_match_score <= 3.0).length;
+
+  const docAvg = (docAll.reduce((s,r) => s+r.doc_total, 0) / docAll.length).toFixed(2);
+  const docMax = 13;
+  const docFull = docAll.filter(r => r.doc_total >= docMax * 0.95).length;
+  const docFail = docAll.filter(r => r.doc_total < 4).length;
+  const docCreateFail = docAll.filter(r => r.doc_create < 3).length;
+  const docRelateFail = docAll.filter(r => r.doc_relate < 5).length;
+
+  document.getElementById('overview-stats').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-value">${aiAvg}</div>
+      <div class="stat-label">🤖 AI工具 · 全员平均分</div>
+      <div class="stat-sub">满分 7 分</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-value">${docAvg}</div>
+      <div class="stat-label">📄 协同工具 · 全员平均分</div>
+      <div class="stat-sub">满分 13 分</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-value">${aiAll.length}</div>
+      <div class="stat-label">👥 AI工具 · 考核人数</div>
+      <div class="stat-sub">覆盖 12 个部门</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${docAll.length}</div>
+      <div class="stat-label">👥 协同工具 · 考核人数</div>
+      <div class="stat-sub">覆盖 12 个部门</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--green)">${aiFull}</div>
+      <div class="stat-label">🌟 AI满分人数</div>
+      <div class="stat-sub">得分 ≥ 6.9</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--green)">${docFull}</div>
+      <div class="stat-label">🌟 协同满分人数</div>
+      <div class="stat-sub">得分 ≥ 12.4</div>
+    </div>
+    <div class="stat-card" style="--before-bg:var(--red)">
+      <div class="stat-value" style="color:var(--red)">${aiDialogFail}</div>
+      <div class="stat-label">⚠️ AI对话不达标</div>
+      <div class="stat-sub">&lt; 6条/月</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--red)">${docCreateFail}</div>
+      <div class="stat-label">⚠️ 文档创建不达标</div>
+      <div class="stat-sub">&lt; 3个/月</div>
+    </div>
+  `;
+
+  // AI distribution
+  const aiBins = [
+    {label:'0~1', min:0, max:1.5, color:''},
+    {label:'1.5~3', min:1.5, max:3.5, color:''},
+    {label:'3~5', min:3.5, max:5.5, color:''},
+    {label:'5~6', min:5.5, max:6.5, color:''},
+    {label:'6~7', min:6.5, max:7.1, color:'gold'},
+  ];
+  renderDistribution('ai-distribution', aiAll, 'ai_total', aiBins, 7);
+
+  // Doc distribution
+  const docBins = [
+    {label:'0~4', min:0, max:4, color:''},
+    {label:'4~6', min:4, max:6.5, color:''},
+    {label:'6~8', min:6.5, max:8.5, color:''},
+    {label:'8~10', min:8.5, max:10.5, color:''},
+    {label:'10~13', min:10.5, max:13.5, color:'gold'},
+  ];
+  renderDistribution('doc-distribution', docAll, 'doc_total', docBins, 13);
+}
+
+function renderDistribution(containerId, data, scoreKey, bins, max) {
+  const counts = bins.map(b => data.filter(r => r[scoreKey] >= b.min && r[scoreKey] < b.max).length);
+  const maxCount = Math.max(...counts, 1);
+  const container = document.getElementById(containerId);
+  container.innerHTML = bins.map((b, i) => {
+    const pct = counts[i] / maxCount;
+    return `<div class="bar-item">
+      <span class="bar-label">${b.label} 分</span>
+      <div class="bar-track">
+        <div class="bar-fill ${b.color}" style="width:${Math.max(pct*100, counts[i]>0?8:0)}%">
+          <span class="bar-text">${counts[i]}人</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== DEPT RENDERING ====================
+const SPECIAL_L5S = ['西式快餐事业本部', '中式快餐事业本部'];
+
+function renderDepts(dataKey, containerId, statsId, maxScore, scoreKey, extraCols) {
+  const data = RAW[dataKey];
+  const depts = data.depts;
+
+  // Stats
+  const allRows = data.all;
+  const avgAll = (allRows.reduce((s,r) => s+r[scoreKey],0)/allRows.length).toFixed(2);
+  const fullCount = allRows.filter(r => r[scoreKey] >= maxScore * 0.95).length;
+  const failCount = allRows.filter(r => r[scoreKey] < maxScore * 0.3).length;
+
+  const statsHTML = {
+    ai: `<div class="stat-card"><div class="stat-value">${avgAll}</div><div class="stat-label">全员平均分</div><div class="stat-sub">满分 7 分</div></div>
+         <div class="stat-card green"><div class="stat-value">${fullCount}</div><div class="stat-label">满分人数</div><div class="stat-sub">≥ 6.9分</div></div>
+         <div class="stat-card"><div class="stat-value" style="color:var(--red)">${failCount}</div><div class="stat-label">低分区人数</div><div class="stat-sub">&lt; 2.1分</div></div>
+         <div class="stat-card"><div class="stat-value">${allRows.filter(r=>r.ai_dialogs<6).length}</div><div class="stat-label">对话不达标</div><div class="stat-sub">&lt; 6条/月</div></div>`,
+    doc: `<div class="stat-card"><div class="stat-value">${avgAll}</div><div class="stat-label">全员平均分</div><div class="stat-sub">满分 13 分</div></div>
+          <div class="stat-card green"><div class="stat-value">${fullCount}</div><div class="stat-label">满分人数</div><div class="stat-sub">≥ 12.4分</div></div>
+          <div class="stat-card"><div class="stat-value" style="color:var(--red)">${failCount}</div><div class="stat-label">低分区人数</div><div class="stat-sub">&lt; 3.9分</div></div>
+          <div class="stat-card"><div class="stat-value">${allRows.filter(r=>r.doc_create<3).length}</div><div class="stat-label">创建不达标</div><div class="stat-sub">&lt; 3个/月</div></div>`
+  };
+  document.getElementById(statsId).innerHTML = statsHTML[dataKey];
+
+  const container = document.getElementById(containerId);
+
+  // Group by L4
+  const l4Groups = {};
+  Object.keys(depts).forEach(key => {
+    const [l4, l5] = key.split('|');
+    if (!l4Groups[l4]) l4Groups[l4] = {};
+    l4Groups[l4][l5] = depts[key];
+  });
+
+  let html = '';
+  const l4Labels = { '餐饮群总部': '🍽️ 餐饮群总部', '大TQ总部': '🏢 大TQ总部' };
+
+  Object.keys(l4Groups).forEach(l4 => {
+    html += `<div class="dept-group">`;
+    // L4 header
+    const l4Data = l4Groups[l4];
+    const l4Avg = (Object.values(l4Data).reduce((s,d) => s+d.avg*l4Data[Object.keys(l4Data).find(k=>l4Data[k]===d)].length, 0) /
+                   Object.values(l4Data).reduce((s,d) => s+d.rows.length, 0)).toFixed(2);
+    const l4Total = Object.values(l4Data).reduce((s,d) => s+d.rows.length, 0);
+    html += `<div class="dept-header open" onclick="toggleDept(this)">
+      <span class="dept-toggle">▶</span>
+      <span class="dept-title">${l4Labels[l4] || l4}</span>
+      <div class="dept-meta">
+        <span class="dept-count">${l4Total} 人</span>
+        <span class="dept-avg ${getAvgClass(parseFloat(l4Avg), maxScore)}">均分 ${l4Avg}</span>
+      </div>
+    </div>
+    <div class="dept-body open">`;
+
+    // L5 depts
+    const l5Order = Object.keys(l4Data).sort((a,b) => l4Data[b].avg - l4Data[a].avg);
+    l5Order.forEach(l5 => {
+      const dept = l4Data[l5];
+      const isSpecial = SPECIAL_L5S.includes(l5);
+
+      html += `<div style="padding:10px 16px 6px; border-bottom:1px dashed var(--border); display:flex; align-items:center; gap:10px;">
+        <span class="dept-count" style="background:var(--blue-light); color:var(--blue-dark);">${dept.rows.length}人</span>
+        <strong style="color:var(--blue-dark); flex:1;">${l5}</strong>
+        <span class="dept-avg ${getAvgClass(dept.avg, maxScore)}">均分 ${dept.avg}</span>
+      </div>`;
+
+      if (isSpecial) {
+        // Group by L6
+        const l6Groups = {};
+        dept.rows.forEach(r => {
+          const l6 = r.l6 || '(未分类)';
+          if (!l6Groups[l6]) l6Groups[l6] = [];
+          l6Groups[l6].push(r);
+        });
+        Object.keys(l6Groups).sort().forEach(l6 => {
+          const l6rows = l6Groups[l6].sort((a,b) => b[scoreKey] - a[scoreKey]);
+          const l6Avg = (l6rows.reduce((s,r) => s+r[scoreKey],0)/l6rows.length).toFixed(2);
+          html += `<div class="sub-group">
+            <div class="sub-header" onclick="toggleSub(this)">
+              <span class="sub-toggle">▶</span>
+              <span>${l6}</span>
+              <span class="dept-count" style="margin-left:auto;">${l6rows.length}人</span>
+              <span class="dept-avg ${getAvgClass(parseFloat(l6Avg), maxScore)}">均分 ${l6Avg}</span>
+            </div>
+            <div class="sub-body">
+              ${makeTable(l6rows, scoreKey, maxScore, extraCols, dataKey)}
+            </div>
+          </div>`;
+        });
+      } else {
+        const sorted = [...dept.rows].sort((a,b) => b[scoreKey] - a[scoreKey]);
+        html += makeTable(sorted, scoreKey, maxScore, extraCols, dataKey);
+      }
+    });
+
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function makeTable(rows, scoreKey, maxScore, extraCols, dataKey) {
+  const ths = { ai: ['人员', 'AI对话数量', '匹配性得分', '月度绩效评分'],
+                doc: ['人员', '创建文档数', '参与文档数', '匹配性得分', '月度绩效评分'] };
+  const cols = { ai: ['name','ai_dialogs','ai_match_score','ai_total'],
+                 doc: ['name','doc_create','doc_relate','doc_match_score','doc_total'] };
+
+  const flags = { ai: [null, 'dialogFlag', null, null],
+                   doc: [null, 'docCreateFlag', 'docRelateFlag', null, null] };
+
+  let html = `<div class="table-wrap"><table><thead><tr>`;
+  ths[dataKey].forEach(h => html += `<th>${h}</th>`);
+  html += `</tr></thead><tbody>`;
+
+  rows.forEach((r, i) => {
+    html += `<tr>`;
+    cols[dataKey].forEach((col, ci) => {
+      let val = r[col];
+      let flag = '';
+      let cellClass = '';
+      let text = val;
+
+      if (col === 'name') {
+        text = val;
+      } else if (col === 'ai_dialogs') {
+        flag = dialogFlag(val);
+        text = val;
+        cellClass = val >= 6 ? 'score-high' : 'score-low';
+      } else if (col === 'ai_match_score') {
+        text = val;
+        cellClass = val >= 3.2 ? 'score-high' : (val > 3.0 ? 'score-mid' : 'score-low');
+      } else if (col === 'ai_total') {
+        text = val.toFixed(1);
+        cellClass = getScoreClass(val, 7);
+      } else if (col === 'doc_create') {
+        flag = docCreateFlag(val);
+        text = val;
+        cellClass = val >= 3 ? 'score-high' : 'score-low';
+      } else if (col === 'doc_relate') {
+        flag = docRelateFlag(val);
+        text = val;
+        cellClass = val >= 5 ? 'score-high' : 'score-low';
+      } else if (col === 'doc_match_score') {
+        text = val;
+        cellClass = val >= 4 ? 'score-high' : (val >= 3 ? 'score-mid' : 'score-low');
+      } else if (col === 'doc_total') {
+        text = val.toFixed(1);
+        cellClass = getScoreClass(val, 13);
+      }
+
+      html += `<td class="${cellClass}">${text}${flag}</td>`;
+    });
+    html += `</tr>`;
+  });
+
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+// ==================== RANKINGS ====================
+function renderRankings() {
+  const aiDepts = RAW.ai.depts;
+  const docDepts = RAW.doc.depts;
+
+  const aiSorted = Object.keys(aiDepts).map(k => ({key:k, avg:aiDepts[k].avg, count:aiDepts[k].rows.length}))
+    .sort((a,b) => b.avg - a.avg);
+  const docSorted = Object.keys(docDepts).map(k => ({key:k, avg:docDepts[k].avg, count:docDepts[k].rows.length}))
+    .sort((a,b) => b.avg - a.avg);
+
+  const maxAi = 7, maxDoc = 13;
+  const maxAvg = Math.max(...aiSorted.map(d => d.avg), 1);
+
+  // AI bar chart
+  const aiBar = document.getElementById('ai-rank-chart');
+  aiBar.innerHTML = aiSorted.map(d => {
+    const pct = d.avg / maxAvg;
+    const l5 = d.key.split('|')[1];
+    return `<div class="bar-item">
+      <span class="bar-label">${l5}</span>
+      <div class="bar-track">
+        <div class="bar-fill ${pct>=0.85?'gold':''}" style="width:${Math.max(pct*100,6)}%">
+          <span class="bar-text">${d.avg.toFixed(2)}</span>
+        </div>
+      </div>
+      <span class="bar-value">${d.count}人</span>
+    </div>`;
+  }).join('');
+
+  // AI table
+  const aiTable = document.getElementById('ai-rank-table');
+  aiTable.innerHTML = `<thead><tr><th>排名</th><th>部门</th><th>四级部门</th><th>均分</th><th>满分人数</th><th>不及格人数</th><th>综合评级</th></tr></thead><tbody>` +
+    aiSorted.map((d, i) => {
+      const rows = aiDepts[d.key].rows;
+      const full = rows.filter(r => r.ai_total >= 6.9).length;
+      const fail = rows.filter(r => r.ai_total < 2.1).length;
+      const rating = d.avg >= 6.5 ? '🌟 优秀' : d.avg >= 5 ? '✅ 良好' : d.avg >= 3 ? '⚠️ 一般' : '❌ 需改善';
+      return `<tr>
+        <td>${rankBadge(i+1)}</td>
+        <td class="dept-name">${d.key.split('|')[1]}</td>
+        <td>${d.key.split('|')[0]}</td>
+        <td><span class="score-cell ${getAvgClass(d.avg, maxAi)}">${d.avg.toFixed(2)}</span></td>
+        <td style="color:var(--green);font-weight:700;">${full}</td>
+        <td style="color:var(--red);font-weight:700;">${fail}</td>
+        <td>${rating}</td>
+      </tr>`;
+    }).join('') + '</tbody>';
+
+  // Doc bar chart
+  const docBar = document.getElementById('doc-rank-chart');
+  const docMaxAvg = Math.max(...docSorted.map(d => d.avg), 1);
+  docBar.innerHTML = docSorted.map(d => {
+    const pct = d.avg / docMaxAvg;
+    const l5 = d.key.split('|')[1];
+    return `<div class="bar-item">
+      <span class="bar-label">${l5}</span>
+      <div class="bar-track">
+        <div class="bar-fill ${pct>=0.85?'gold':''}" style="width:${Math.max(pct*100,6)}%">
+          <span class="bar-text">${d.avg.toFixed(2)}</span>
+        </div>
+      </div>
+      <span class="bar-value">${d.count}人</span>
+    </div>`;
+  }).join('');
+
+  // Doc table
+  const docTable = document.getElementById('doc-rank-table');
+  docTable.innerHTML = `<thead><tr><th>排名</th><th>部门</th><th>四级部门</th><th>均分</th><th>满分人数</th><th>不及格人数</th><th>综合评级</th></tr></thead><tbody>` +
+    docSorted.map((d, i) => {
+      const rows = docDepts[d.key].rows;
+      const full = rows.filter(r => r.doc_total >= 12.4).length;
+      const fail = rows.filter(r => r.doc_total < 4).length;
+      const rating = d.avg >= 12 ? '🌟 优秀' : d.avg >= 9 ? '✅ 良好' : d.avg >= 6 ? '⚠️ 一般' : '❌ 需改善';
+      return `<tr>
+        <td>${rankBadge(i+1)}</td>
+        <td class="dept-name">${d.key.split('|')[1]}</td>
+        <td>${d.key.split('|')[0]}</td>
+        <td><span class="score-cell ${getAvgClass(d.avg, maxDoc)}">${d.avg.toFixed(2)}</span></td>
+        <td style="color:var(--green);font-weight:700;">${full}</td>
+        <td style="color:var(--red);font-weight:700;">${fail}</td>
+        <td>${rating}</td>
+      </tr>`;
+    }).join('') + '</tbody>';
+}
+
+// ==================== INSIGHTS ====================
+function renderInsights() {
+  const aiAll = RAW.ai.all;
+  const docAll = RAW.doc.all;
+  const aiMax = 7, docMax = 13;
+
+  const aiAvg = (aiAll.reduce((s,r) => s+r.ai_total,0)/aiAll.length).toFixed(2);
+  const docAvg = (docAll.reduce((s,r) => s+r.doc_total,0)/docAll.length).toFixed(2);
+
+  const aiDialogFail = aiAll.filter(r => r.ai_dialogs < 6).length;
+  const aiMatchFail = aiAll.filter(r => r.ai_match_score <= 3.0).length;
+  const docCreateFail = docAll.filter(r => r.doc_create < 3).length;
+  const docRelateFail = docAll.filter(r => r.doc_relate < 5).length;
+
+  const aiFull = aiAll.filter(r => r.ai_total >= aiMax*0.95).length;
+  const docFull = docAll.filter(r => r.doc_total >= docMax*0.95).length;
+  const aiFullPct = (aiFull/aiAll.length*100).toFixed(1);
+  const docFullPct = (docFull/docAll.length*100).toFixed(1);
+
+  const aiBest = Object.keys(RAW.ai.depts).map(k=>({k,avg:RAW.ai.depts[k].avg})).sort((a,b)=>b.avg-a.avg)[0];
+  const docBest = Object.keys(RAW.doc.depts).map(k=>({k,avg:RAW.doc.depts[k].avg})).sort((a,b)=>b.avg-a.avg)[0];
+
+  const insights = [
+    {
+      type: 'success',
+      icon: '🌟',
+      title: 'AI工具整体表现优秀',
+      text: `全员AI工具平均得分 ${aiAvg}/${aiMax}，满分（≥6.9分）人数达 ${aiFull} 人（${aiFullPct}%），整体使用水平较高，展现出良好的AI应用意识。`
+    },
+    {
+      type: 'success',
+      icon: '📄',
+      title: '协同工具应用广泛',
+      text: `协同文档全员均分 ${docAvg}/${docMax}，满分人数 ${docFull} 人（${docFullPct}%），大部分员工已习惯使用在线协同工具办公。`
+    },
+    {
+      type: 'warning',
+      icon: '⚠️',
+      title: 'AI对话量仍需提升',
+      text: `有 ${aiDialogFail} 人（${(aiDialogFail/aiAll.length*100).toFixed(1)}%）月度AI对话不足6条，低于考核基线。建议：可设立"AI使用达人"激励，鼓励员工在工作各环节主动使用AI对话工具。`
+    },
+    {
+      type: 'warning',
+      icon: '🔗',
+      title: '岗位匹配性存在提升空间',
+      text: `有 ${aiMatchFail} 人AI工具使用与岗位匹配性评分 ≤3.0分。建议：引导员工结合本职工作场景使用AI工具，如文案撰写、数据分析、方案设计等。`
+    },
+    {
+      type: 'danger',
+      icon: '📝',
+      title: '文档创建主动性不足',
+      text: `有 ${docCreateFail} 人（${(docCreateFail/docAll.length*100).toFixed(1)}%）月度创建文档不足3个，${docRelateFail} 人参与协同文档不足5个。建议：鼓励员工主动发起工作文档，从被动参与转向主动创建。`
+    },
+    {
+      type: 'info',
+      icon: '🏆',
+      title: `最佳表现部门：${aiBest.k.split('|')[1]}`,
+      text: `AI工具考核均分最高达 ${aiBest.avg.toFixed(2)}/${aiMax}，${docBest.k.split('|')[1]} 部门协同工具均分 ${docBest.avg.toFixed(2)}/${docMax}，可作为最佳实践推广。`
+    },
+    {
+      type: 'info',
+      icon: '🎯',
+      title: '个性化AI应用建议',
+      text: `建议针对低分区员工开展AI工具应用培训，结合岗位制定AI使用场景清单，帮助员工建立"遇事不决问AI"的工作习惯。`
+    },
+    {
+      type: 'success',
+      icon: '🚀',
+      title: '持续迭代考核机制',
+      text: `建议建立月度考核跟踪机制，设置进步激励（"最佳进步奖"），对AI及协同工具使用频率提升明显的员工给予肯定，形成正向循环。`
+    },
+  ];
+
+  document.getElementById('insights-grid').innerHTML = insights.map(item => `
+    <div class="insight-item ${item.type}">
+      <div class="insight-icon">${item.icon}</div>
+      <div class="insight-title">${item.title}</div>
+      <div class="insight-text">${item.text}</div>
+    </div>
+  `).join('');
+}
+
+// ==================== ACCORDION TOGGLES ====================
+function toggleDept(el) {
+  const wasOpen = el.classList.contains('open');
+  // Close siblings
+  el.closest('.dept-group').querySelectorAll('.dept-header').forEach(h => {
+    h.classList.remove('open');
+  });
+  el.closest('.dept-group').querySelectorAll('.dept-body').forEach(b => {
+    b.classList.remove('open');
+  });
+  if (!wasOpen) {
+    el.classList.add('open');
+    el.nextElementSibling.classList.add('open');
+  }
+}
+function toggleSub(el) {
+  const wasOpen = el.classList.contains('open');
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+
+// ==================== PIXEL DOTS ====================
+function createPixelDots() {
+  const container = document.getElementById('pixelDots');
+  for (let i = 0; i < 40; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'pixel-dot';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.animationDelay = Math.random() * 5 + 's';
+    dot.style.width = dot.style.height = (4 + Math.random() * 6) + 'px';
+    container.appendChild(dot);
+  }
+}
+
+// ==================== SCROLL TOP ====================
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+});
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+  createPixelDots();
+  renderOverview();
+  renderDepts('ai', 'ai-depts', 'ai-stats', 7, 'ai_total', null);
+  renderDepts('doc', 'doc-depts', 'doc-stats', 13, 'doc_total', null);
+  renderRankings();
+  renderInsights();
+});
+</script>
+</body>
+</html>
